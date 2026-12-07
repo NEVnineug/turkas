@@ -1,0 +1,17 @@
+{
+  "name": "turkas-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Сайт адвоката Оксани Туркас (Львів) — статична збірка",
+  "type": "module",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "serve": "node build/serve.mjs",
+    "dev": "npm run build && npm run serve",
+    "check": "node build/check.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/open-sans": "^5.0.0",
+    "@fontsource-variable/source-serif-4": "^5.0.0"
+  }
+}

@@ -1,0 +1,261 @@
+{
+ "oksana-turkas": [
+  {
+   "src": "oksana-turkas-640.webp",
+   "w": 640,
+   "h": 505
+  },
+  {
+   "src": "oksana-turkas-988.webp",
+   "w": 988,
+   "h": 780
+  }
+ ],
+ "oksana-turkas-portrait": [
+  {
+   "src": "oksana-turkas-portrait-480.webp",
+   "w": 480,
+   "h": 573
+  },
+  {
+   "src": "oksana-turkas-portrait-652.webp",
+   "w": 652,
+   "h": 779
+  }
+ ],
+ "scales": [
+  {
+   "src": "scales-800.webp",
+   "w": 800,
+   "h": 325
+  },
+  {
+   "src": "scales-1439.webp",
+   "w": 1439,
+   "h": 584
+  }
+ ],
+ "themis": [
+  {
+   "src": "themis-800.webp",
+   "w": 800,
+   "h": 325
+  },
+  {
+   "src": "themis-1439.webp",
+   "w": 1439,
+   "h": 584
+  }
+ ],
+ "desk": [
+  {
+   "src": "desk-800.webp",
+   "w": 800,
+   "h": 530
+  },
+  {
+   "src": "desk-1475.webp",
+   "w": 1475,
+   "h": 977
+  }
+ ],
+ "family": [
+  {
+   "src": "family-480.webp",
+   "w": 480,
+   "h": 270
+  },
+  {
+   "src": "family-900.webp",
+   "w": 900,
+   "h": 506
+  }
+ ],
+ "military": [
+  {
+   "src": "military-480.webp",
+   "w": 480,
+   "h": 318
+  },
+  {
+   "src": "military-755.webp",
+   "w": 755,
+   "h": 500
+  }
+ ],
+ "consultation": [
+  {
+   "src": "consultation-480.webp",
+   "w": 480,
+   "h": 320
+  },
+  {
+   "src": "consultation-948.webp",
+   "w": 948,
+   "h": 632
+  }
+ ],
+ "contracts": [
+  {
+   "src": "contracts-480.webp",
+   "w": 480,
+   "h": 270
+  },
+  {
+   "src": "contracts-1000.webp",
+   "w": 1000,
+   "h": 562
+  }
+ ],
+ "civil": [
+  {
+   "src": "civil-480.webp",
+   "w": 480,
+   "h": 270
+  },
+  {
+   "src": "civil-1000.webp",
+   "w": 1000,
+   "h": 563
+  }
+ ],
+ "commercial": [
+  {
+   "src": "commercial-480.webp",
+   "w": 480,
+   "h": 270
+  },
+  {
+   "src": "commercial-1000.webp",
+   "w": 1000,
+   "h": 563
+  }
+ ],
+ "administrative": [
+  {
+   "src": "administrative-480.webp",
+   "w": 480,
+   "h": 270
+  },
+  {
+   "src": "administrative-694.webp",
+   "w": 694,
+   "h": 390
+  }
+ ],
+ "criminal": [
+  {
+   "src": "criminal-480.webp",
+   "w": 480,
+   "h": 270
+  },
+  {
+   "src": "criminal-600.webp",
+   "w": 600,
+   "h": 338
+  }
+ ],
+ "echr": [
+  {
+   "src": "echr-480.webp",
+   "w": 480,
+   "h": 270
+  },
+  {
+   "src": "echr-1000.webp",
+   "w": 1000,
+   "h": 563
+  }
+ ],
+ "inheritance": [
+  {
+   "src": "inheritance-480.webp",
+   "w": 480,
+   "h": 270
+  },
+  {
+   "src": "inheritance-800.webp",
+   "w": 800,
+   "h": 450
+  }
+ ],
+ "business": [
+  {
+   "src": "business-480.webp",
+   "w": 480,
+   "h": 254
+  },
+  {
+   "src": "business-1024.webp",
+   "w": 1024,
+   "h": 542
+  }
+ ],
+ "pricing": [
+  {
+   "src": "pricing-480.webp",
+   "w": 480,
+   "h": 360
+  },
+  {
+   "src": "pricing-800.webp",
+   "w": 800,
+   "h": 600
+  }
+ ],
+ "news-echr": [
+  {
+   "src": "news-echr-480.webp",
+   "w": 480,
+   "h": 360
+  },
+  {
+   "src": "news-echr-960.webp",
+   "w": 960,
+   "h": 720
+  }
+ ],
+ "news-quarantine": [
+  {
+   "src": "news-quarantine-480.webp",
+   "w": 480,
+   "h": 360
+  },
+  {
+   "src": "news-quarantine-960.webp",
+   "w": 960,
+   "h": 720
+  }
+ ],
+ "news-constitution": [
+  {
+   "src": "news-constitution-448.webp",
+   "w": 448,
+   "h": 328
+  }
+ ],
+ "news-amnesty": [
+  {
+   "src": "news-amnesty-480.webp",
+   "w": 480,
+   "h": 320
+  },
+  {
+   "src": "news-amnesty-660.webp",
+   "w": 660,
+   "h": 440
+  }
+ ],
+ "news-songs": [
+  {
+   "src": "news-songs-480.webp",
+   "w": 480,
+   "h": 299
+  },
+  {
+   "src": "news-songs-598.webp",
+   "w": 598,
+   "h": 373
+  }
+ ]
+}
