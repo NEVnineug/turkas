@@ -52,7 +52,30 @@ tools/images.py  скрипт оптимізації зображень (Pillow)
 
 Щоб використовувати сторонній сервіс форм (Formspree тощо), змініть `formEndpoint`.
 
-## Розгортання
+## Перегляд на GitHub Pages
+
+Сайт автоматично збирається і публікується workflow `.github/workflows/pages.yml`
+при кожному пуші в гілку `claude/epic-ride-hnzqcs` (або `main`):
+**https://nevnineug.github.io/turkas/**
+
+- У налаштуваннях репозиторію має бути: Settings → Pages → Build and deployment →
+  Source: **GitHub Actions**.
+- На Pages сайт відкривається з підпапки `/turkas/`, тому збірка отримує `BASE_PATH=/turkas`
+  і додає цей префікс до всіх внутрішніх посилань. Ця версія позначена `noindex`,
+  щоб не конкурувати в пошуку з основним доменом.
+- На Pages немає PHP, тож форма заявки там не надсилає лист — замість цього
+  відвідувач бачить телефон, Viber і посилання на готовий лист.
+
+Локально так само, як на Pages:
+
+```bash
+BASE_PATH=/turkas npm run build
+BASE_PATH=/turkas npm run serve   # http://localhost:8080/turkas/
+```
+
+Після цього виконайте `npm run build` без `BASE_PATH`, щоб повернути збірку для основного домену.
+
+## Розгортання на хостингу
 
 Вміст `dist/` копіюється в корінь сайту на хостингу (Apache: `.htaccess` уже містить 404,
 стиснення, кешування та заголовки безпеки).

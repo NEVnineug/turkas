@@ -14,11 +14,28 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const src = (...p) => path.join(root, 'src', ...p);
 const dist = path.join(root, 'dist');
 
+// BASE_PATH — підпапка, з якої відкривається сайт (напр. /turkas для GitHub Pages).
+// Для власного домену (turkas.com.ua) залишається порожнім.
+const BASE = (process.env.BASE_PATH || '').replace(/\/+$/, '');
+const PREVIEW = Boolean(BASE);
+
+// Додає BASE до кореневих шляхів ("/assets/...", "/contacts/") у HTML і CSS
+const withBase = (text, ext) => {
+  if (!BASE) return text;
+  if (ext === '.css') return text.replace(/url\(\/(?!\/)/g, `url(${BASE}/`);
+  return text
+    .replace(/(\s(?:href|src|action|poster)=")\/(?!\/)/g, `$1${BASE}/`)
+    .replace(/(\ssrcset=")([^"]+)"/g, (m, a, v) => a + v.replace(/(^|,\s*)\/(?!\/)/g, `$1${BASE}/`) + '"')
+    .replace(/(http-equiv="refresh" content="0; url=)\/(?!\/)/g, `$1${BASE}/`)
+    .replace(/<head>/, PREVIEW && !/name="robots"/.test(text) ? '<head>\n<meta name="robots" content="noindex">' : '<head>');
+};
+
 fs.rmSync(dist, { recursive: true, force: true });
 const write = (rel, content) => {
   const f = path.join(dist, rel);
   fs.mkdirSync(path.dirname(f), { recursive: true });
-  fs.writeFileSync(f, content);
+  const ext = path.extname(rel);
+  fs.writeFileSync(f, ext === '.html' || ext === '.css' ? withBase(content, ext) : content);
 };
 const copyDir = (from, to, filter = () => true) => {
   fs.mkdirSync(to, { recursive: true });
@@ -96,4 +113,7 @@ const today = new Date().toISOString().slice(0, 10);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${site.url}${p.loc}</loc><lastmod>${today}</lastmod><priority>${p.priority}</priority></url>`).join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${site.url}/sitemap.xml\n`);
 
-console.log(`✓ Зібрано ${pages.length} сторінок у sitemap, ${Object.keys(redirects).length} перенаправлень → dist/ (v${V})`);
+// GitHub Pages: не обробляти сайт Jekyll'ом (інакше теки, що починаються з "_", зникнуть)
+if (PREVIEW) write('.nojekyll', '');
+
+console.log(`✓ Зібрано ${pages.length} сторінок у sitemap, ${Object.keys(redirects).length} перенаправлень → dist/ (v${V})${BASE ? `, базовий шлях ${BASE}` : ''}`);

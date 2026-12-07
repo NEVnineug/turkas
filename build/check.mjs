@@ -20,9 +20,13 @@ async function walk(dir) {
 
 const exists = async (p) => { try { return (await stat(p)).isFile(); } catch { return false; } };
 
+// BASE_PATH — та сама підпапка, з якою збирали сайт (напр. /turkas для GitHub Pages)
+const BASE = (process.env.BASE_PATH || '').replace(/\/+$/, '');
+
 // Переводить URL сайту у шлях до файлу в dist
 async function resolveTarget(pathname) {
-  const clean = decodeURIComponent(pathname);
+  if (BASE && pathname !== BASE + '/' && !pathname.startsWith(BASE + '/')) return null; // посилання поза підпапкою
+  const clean = decodeURIComponent(BASE ? pathname.slice(BASE.length) : pathname);
   if (clean.endsWith('/')) return (await exists(join(root, clean, 'index.html'))) ? join(root, clean, 'index.html') : null;
   if (await exists(join(root, clean))) return join(root, clean);
   if (await exists(join(root, clean, 'index.html'))) return join(root, clean, 'index.html');
@@ -43,6 +47,7 @@ const idsOf = async (file) => {
 let links = 0;
 for (const file of htmlFiles) {
   const rel = '/' + relative(root, file).replace(/index\.html$/, '');
+  const pageUrl = BASE + rel;
   const html = await readFile(file, 'utf8');
   const isRedirect = /http-equiv="refresh"/.test(html);
 
@@ -63,8 +68,8 @@ for (const file of htmlFiles) {
     const ref = raw.replace(/&amp;/g, '&');
     if (/^(https?:|mailto:|tel:|viber:|data:|javascript:)/.test(ref) || ref.startsWith('//')) continue;
     links++;
-    const u = new URL(ref, 'https://x' + rel);
-    const target = u.pathname === rel && !ref.startsWith('/') && ref.startsWith('#') ? file : await resolveTarget(u.pathname);
+    const u = new URL(ref, 'https://x' + pageUrl);
+    const target = ref.startsWith('#') ? file : await resolveTarget(u.pathname);
     if (!target) { warn(rel, `бите посилання: ${ref}`); continue; }
     if (u.hash && u.hash.length > 1 && target.endsWith('.html')) {
       const id = decodeURIComponent(u.hash.slice(1));
@@ -76,7 +81,7 @@ for (const file of htmlFiles) {
 // sitemap: кожна адреса повинна існувати
 const sitemap = await readFile(join(root, 'sitemap.xml'), 'utf8');
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
-for (const p of locs) if (!(await resolveTarget(p))) warn('sitemap.xml', `немає сторінки ${p}`);
+for (const p of locs) if (!(await resolveTarget(BASE + p))) warn('sitemap.xml', `немає сторінки ${p}`);
 
 console.log(`Перевірено ${htmlFiles.length} HTML-файлів, ${links} внутрішніх посилань, ${locs.length} адрес у sitemap.`);
 if (problems.length) {
