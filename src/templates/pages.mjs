@@ -458,20 +458,129 @@ export function contactsPage() {
 }
 
 /* ---------- 404 ---------- */
+// Відкритий кодекс: статті 403 і 405 на місці, а замість статті 404 — порожні рядки.
+const nfLinks = [
+  ['/category/services/', 'Усі послуги'],
+  ['/vijskovyj-advokat/', 'Військовий адвокат'],
+  ['/advokat-simejni-spravy-lviv/', 'Сімейні справи'],
+  ['/advokat-kryminalni-spravy-lviv/', 'Кримінальні справи'],
+  ['/vartist-poslug-advokata-lviv/', 'Вартість'],
+  ['/category/articles/', 'Статті'],
+  ['/pro-advokata/', 'Про адвоката'],
+  ['/contacts/', 'Контакти'],
+];
+
+const nfLines = (x, y, widths, color = '#CFC9C2') =>
+  widths.map((w, i) => `<rect x="${x}" y="${y + i * 15}" width="${w}" height="5" rx="2.5" fill="${color}"/>`).join('');
+
 export function notFoundPage() {
   const body = h`
-  <section class="nf">
+  <style>
+  .tk404{padding:clamp(48px,7vw,112px) 0}
+  .tk404__grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+  .tk404 .nf__title{margin-top:0;font-size:clamp(2.2rem,1.4rem + 3vw,3.9rem);line-height:1.06;max-width:none}
+  .tk404 .nf__title em{color:var(--red-on-dark)}
+  .tk404 .nf__text{font-size:1.0625rem;line-height:1.65}
+  .tk404__label{margin:36px 0 12px;font:600 12.5px/1.3 var(--f-sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted-dark)}
+  .tk404__links{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+  .tk404__links a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border:1px solid var(--line-dark);border-radius:var(--r);color:#fff;font-size:14.5px;text-decoration:none;transition:border-color .25s var(--ease),background .25s var(--ease)}
+  .tk404__links a:hover{border-color:var(--red-on-dark);background:rgba(255,255,255,.05)}
+  .tk404__phone{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:28px;color:var(--muted-dark)}
+  .tk404__phone .i{color:var(--red-on-dark)}
+  .tk404__phone a{color:#fff;font-weight:600;text-decoration:none;white-space:nowrap;border-bottom:1px solid var(--red-bright)}
+  .tk404__phone a:hover{color:var(--red-on-dark)}
+  .tk404__art{position:relative;margin:0;width:100%;max-width:580px;justify-self:center}
+  .tk404__art svg{display:block;width:100%;height:auto}
+  .tk404__ribbon{transform-origin:280px 352px;animation:tk404Sway 5s ease-in-out infinite}
+  .tk404__turn{transform-origin:280px 200px;animation:tk404Turn 8s ease-in-out infinite;opacity:0}
+  .tk404__gap{animation:tk404Blink 2.6s ease-in-out infinite}
+  @keyframes tk404Sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+  @keyframes tk404Turn{0%,58%{opacity:0;transform:scaleX(1)}60%{opacity:1;transform:scaleX(1)}80%{opacity:1;transform:scaleX(-1)}82%,100%{opacity:0;transform:scaleX(-1)}}
+  @keyframes tk404Blink{0%,100%{opacity:1}50%{opacity:.35}}
+  @media (max-width:960px){
+    .tk404__grid{grid-template-columns:1fr}
+    .tk404__art{order:-1;max-width:480px}
+  }
+  @media (max-width:520px){
+    .tk404 .nf__links .btn{flex:1 1 100%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .tk404 *{animation:none!important}
+  }
+  </style>
+  <section class="nf tk404" aria-labelledby="tk404-title">
     <div class="phero__texture" aria-hidden="true"></div>
-    <div class="container nf__inner">
-      <p class="nf__code">404</p>
-      <h1 class="nf__title">Сторінку не знайдено</h1>
-      <p class="nf__text">Можливо, сторінку перенесено або адресу введено з помилкою. Скористайтеся меню або перейдіть до потрібного розділу:</p>
-      <div class="nf__links">
-        <a class="btn btn--primary" href="/">На головну</a>
-        <a class="btn btn--ghost-light" href="/category/services/">Послуги</a>
-        <a class="btn btn--ghost-light" href="/category/articles/">Статті</a>
-        <a class="btn btn--ghost-light" href="/contacts/">Контакти</a>
+    <div class="container tk404__grid">
+      <div>
+        <p class="eyebrow eyebrow--light">Помилка 404</p>
+        <h1 class="nf__title" id="tk404-title">Такої сторінки немає <em>в&nbsp;жодному кодексі</em></h1>
+        <p class="nf__text">Ми уважно перечитали весь сайт: за цією адресою нічого немає. Можливо, сторінку перенесено або в посиланні помилка. Оберіть потрібний розділ — або зателефонуйте, і адвокат підкаже, з чого почати.</p>
+        <div class="nf__links">
+          <a class="btn btn--primary" href="/">На головну ${icon('arrow')}</a>
+          <a class="btn btn--ghost-light" href="/contacts/">Записатися на консультацію</a>
+        </div>
+        <p class="tk404__label">Корисні розділи</p>
+        <ul class="tk404__links" aria-label="Корисні розділи сайту">
+          ${nfLinks.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`)}
+        </ul>
+        <p class="tk404__phone">${icon('phone')}<span>Телефон:</span> ${site.phones.map((p) => `<a href="tel:${p.tel}">${p.display}</a>`).join(' ')}</p>
       </div>
+      <figure class="tk404__art" aria-hidden="true">
+        <svg viewBox="0 0 560 440" focusable="false">
+          <defs>
+            <linearGradient id="tk404L" x1="0" x2="1"><stop offset="0" stop-color="#ECE9E5"/><stop offset=".85" stop-color="#F5F4F3"/><stop offset="1" stop-color="#CFC9C2"/></linearGradient>
+            <linearGradient id="tk404R" x1="0" x2="1"><stop offset="0" stop-color="#CFC9C2"/><stop offset=".12" stop-color="#FAF9F7"/><stop offset="1" stop-color="#F1EEEA"/></linearGradient>
+          </defs>
+          <ellipse cx="280" cy="392" rx="250" ry="18" fill="#000" opacity=".35"/>
+          <!-- cover -->
+          <path d="M22 82Q150 68 280 78Q410 68 538 82V378Q410 364 280 380Q150 364 22 378Z" fill="#760C0C"/>
+          <path d="M22 82Q150 68 280 78Q410 68 538 82" fill="none" stroke="#A81212" stroke-width="2"/>
+          <!-- page edges -->
+          <path d="M34 78Q156 66 280 74V370Q156 356 34 368Z" fill="#E0DBD5"/>
+          <path d="M526 78Q404 66 280 74V370Q404 356 526 368Z" fill="#E0DBD5"/>
+          <!-- left page -->
+          <path d="M40 70Q160 58 280 68V362Q160 348 40 360Z" fill="url(#tk404L)"/>
+          <!-- right page -->
+          <path d="M520 70Q400 58 280 68V362Q400 348 520 360Z" fill="url(#tk404R)"/>
+          <path d="M280 68V362" stroke="#B3ADA8" stroke-width="1.2"/>
+
+          <!-- left page content -->
+          <g>
+            <text x="70" y="100" fill="#5E5A5E" font-family="Open Sans Variable, Arial, sans-serif" font-size="9" font-weight="600" letter-spacing="2">КОДЕКС САЙТУ</text>
+            <text x="70" y="130" fill="#1D1B1D" font-family="'Source Serif 4 Variable', Georgia, serif" font-size="17" font-weight="700">Стаття 403.</text>
+            ${nfLines(70, 144, [182, 170, 186, 120])}
+            <text x="70" y="226" fill="#1D1B1D" font-family="'Source Serif 4 Variable', Georgia, serif" font-size="12" font-style="italic">1. Чинні сторінки сайту:</text>
+            ${nfLines(70, 238, [176, 184, 150, 180, 96])}
+            <text x="150" y="340" text-anchor="middle" fill="#5E5A5E" font-family="'Source Serif 4 Variable', Georgia, serif" font-size="11">403</text>
+          </g>
+          <!-- right page content -->
+          <g>
+            <text x="304" y="108" fill="#A81212" font-family="'Source Serif 4 Variable', Georgia, serif" font-size="22" font-weight="700">Стаття 404.</text>
+            <text x="304" y="130" fill="#A81212" font-family="'Source Serif 4 Variable', Georgia, serif" font-size="12.5" font-style="italic">Сторінку не знайдено.</text>
+            <g class="tk404__gap" fill="none" stroke="#D61F1F" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="5 5">
+              <path d="M304 150H490M304 166H470M304 182H488M304 198H430"/>
+            </g>
+            <text x="304" y="244" fill="#1D1B1D" font-family="'Source Serif 4 Variable', Georgia, serif" font-size="17" font-weight="700">Стаття 405.</text>
+            ${nfLines(304, 258, [180, 166, 186, 140, 172])}
+            <text x="410" y="340" text-anchor="middle" fill="#5E5A5E" font-family="'Source Serif 4 Variable', Georgia, serif" font-size="11">404</text>
+          </g>
+
+          <!-- turning page -->
+          <path class="tk404__turn" d="M520 70Q400 58 280 68V362Q400 348 520 360Z" fill="#FAF9F7" stroke="#CFC9C2"/>
+
+          <!-- ribbon bookmark -->
+          <path class="tk404__ribbon" d="M274 352h12v62l-6-7-6 7Z" fill="#D61F1F"/>
+
+          <!-- fountain pen -->
+          <g transform="translate(512 396) rotate(-75)">
+            <rect x="-6" y="-92" width="12" height="74" rx="6" fill="#151315" stroke="#3A373A"/>
+            <rect x="-6.5" y="-46" width="13" height="5" fill="#B3ADA8"/>
+            <path d="M-5-18h10l-5 22Z" fill="#B3ADA8"/>
+            <path d="M0-14V0" stroke="#3A373A" stroke-width="1"/>
+            <rect x="4" y="-86" width="2.5" height="30" rx="1.2" fill="#B3ADA8"/>
+          </g>
+        </svg>
+      </figure>
     </div>
   </section>`;
   return layout({ title: 'Сторінку не знайдено', path: '/404.html', body, noindex: true });
