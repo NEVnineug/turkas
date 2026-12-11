@@ -35,7 +35,7 @@ export function servicesPage() {
           <div class="scards">
             ${g.items.map((s) => h`
               <a class="scard" href="${url(s.slug)}" data-reveal>
-                <div class="scard__media">${img(s.image, { alt: '', sizes: '(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw' })}</div>
+                <div class="scard__media">${img(s.image, { alt: '', sizes: g.items.length === 1 ? '(min-width: 1024px) 680px, 100vw' : '(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw' })}</div>
                 <div class="scard__body">
                   <h3 class="scard__title">${esc(s.title)}</h3>
                   <p class="scard__text">${esc(s.short)}</p>
@@ -222,17 +222,17 @@ export function aboutPage() {
     </div>
   </section>
 
-  <section class="section section--ink">
+  <section class="section section--white">
     <div class="container mission">
       <div data-reveal>
-        <p class="eyebrow eyebrow--light">Ідея цього сайту</p>
+        <p class="eyebrow">Ідея цього сайту</p>
         <h2 class="mission__title">Оперативна юридична допомога — зрозуміло і без зайвих кроків</h2>
       </div>
       <div class="mission__text" data-reveal>
         <p>Обираючи адвоката, ви розраховуєте на кваліфіковані, якісні та оперативні послуги. Ми живемо в час динамічного розвитку як інформаційних технологій, так і суспільства загалом, тож адвокатські послуги мають бути професійними, якісними та максимально зрозумілими для людей, а вирішення важливих питань — швидким.</p>
         <p>Саме тому на сайті кожен клієнт може скористатися безоплатною онлайн-консультацією, заповнивши заявку та вказавши свою електронну пошту.</p>
         <p>Вартість послуг залежить від складності задачі, обсягу роботи, термінів виконання доручення та можливостей клієнта, тому встановлюється індивідуально; для постійних клієнтів пропонується вигідна цінова політика.</p>
-        <a class="link-arrow link-arrow--light" href="/vartist-poslug-advokata-lviv/">Як формується вартість ${icon('arrow')}</a>
+        <a class="link-arrow" href="/vartist-poslug-advokata-lviv/">Як формується вартість ${icon('arrow')}</a>
       </div>
     </div>
   </section>

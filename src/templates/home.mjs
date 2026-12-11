@@ -31,8 +31,8 @@ export function homePage({ posts }) {
           ${img('oksana-turkas-portrait', { alt: 'Адвокат Оксана Туркас у своєму офісі у Львові', sizes: '(min-width: 1024px) 440px, (min-width: 640px) 60vw, 90vw', eager: true })}
         </div>
         <figcaption class="hero__caption">
-          <span class="hero__caption-name">Оксана Туркас</span>
-          <span class="hero__caption-role">Адвокат · Львів, вул. Окружна 57А</span>
+          <span><span class="hero__caption-name">Оксана Туркас</span><span class="hero__caption-role">Адвокат · Львів, вул. Окружна 57А</span></span>
+          <span class="hero__badge" aria-hidden="true">${icon('scale')}</span>
         </figcaption>
       </figure>
     </div>
@@ -96,10 +96,11 @@ export function homePage({ posts }) {
     </div>
   </section>
 
-  <section class="section section--paper about" aria-labelledby="about-title">
+  <section class="section about" aria-labelledby="about-title">
     <div class="container about__grid">
       <figure class="about__media" data-reveal>
-        ${img('oksana-turkas', { alt: 'Оксана Туркас за робочим столом в офісі', sizes: '(min-width: 1024px) 560px, 100vw' })}
+        ${img('oksana-turkas', { alt: 'Оксана Туркас за робочим столом в офісі', sizes: '(min-width: 1024px) 600px, 100vw' })}
+        <figcaption class="about__chip">${icon('pin')} Офіс у Львові · вул. Окружна 57А</figcaption>
       </figure>
       <div class="about__content" data-reveal>
         <p class="eyebrow">Про адвоката</p>
@@ -130,9 +131,9 @@ export function homePage({ posts }) {
     </div>
   </section>
 
-  <section class="section section--ink process" aria-labelledby="proc-title">
+  <section class="section process" aria-labelledby="proc-title">
     <div class="container">
-      ${sectionHead({ eyebrow: 'Як розпочати', title: 'Від першого дзвінка до результату', id: 'proc-title', light: true, lead: 'Прозорий порядок роботи: ви заздалегідь знаєте, що відбуватиметься і скільки це коштуватиме.' })}
+      ${sectionHead({ eyebrow: 'Як розпочати', title: 'Від першого дзвінка до результату', id: 'proc-title', lead: 'Прозорий порядок роботи: ви заздалегідь знаєте, що відбуватиметься і скільки це коштуватиме.' })}
       <ol class="steps" data-reveal>
         <li class="step">
           <span class="step__num">01</span>

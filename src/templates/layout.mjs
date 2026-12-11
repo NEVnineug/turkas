@@ -56,19 +56,6 @@ function header(current, lang) {
   const t = T[lang] || T.uk;
   const labels = { '/category/services/': t.services, '/pro-advokata/': t.about, '/vartist-poslug-advokata-lviv/': t.fees, '/category/articles/': t.articles, '/contacts/': t.contacts };
   return h`
-  <div class="topbar" role="complementary" aria-label="${t.contactInfo}">
-    <div class="container topbar__inner">
-      <p class="topbar__item">${icon('pin')} <a href="${site.address.mapUrl}" target="_blank" rel="noopener">${esc(t.addressFull)}</a></p>
-      <p class="topbar__item">${icon('clock')} ${t.wd} <span class="topbar__muted">· ${t.we}</span></p>
-      <div class="topbar__right">
-        ${site.phones.map((p) => h`<span class="topbar__phone"><a href="tel:${p.tel}">${p.display}</a><a class="topbar__msg" href="${p.messenger.url}" aria-label="${p.messenger.name}: ${p.display}" ${p.messenger.name === 'WhatsApp' ? 'target="_blank" rel="noopener"' : ''}>${icon(p.messenger.name.toLowerCase())}</a></span>`)}
-        <nav class="lang" aria-label="${t.langNav}">
-          <a href="/" ${lang === 'uk' ? 'aria-current="true"' : ''} lang="uk" hreflang="uk">UA</a>
-          <a href="/en/" ${lang === 'en' ? 'aria-current="true"' : ''} lang="en" hreflang="en">EN</a>
-        </nav>
-      </div>
-    </div>
-  </div>
   <header class="header" data-header>
     <div class="container header__inner">
       ${logo()}
@@ -83,8 +70,12 @@ function header(current, lang) {
         </ul>
       </nav>
       <div class="header__actions">
+        <nav class="lang" aria-label="${t.langNav}">
+          <a href="/" ${lang === 'uk' ? 'aria-current="true"' : ''} lang="uk" hreflang="uk">UA</a>
+          <a href="/en/" ${lang === 'en' ? 'aria-current="true"' : ''} lang="en" hreflang="en">EN</a>
+        </nav>
         <a class="header__phone" href="tel:${p1.tel}">${icon('phone')}<span>${p1.display}</span></a>
-        <a class="btn btn--primary btn--sm header__cta" href="#zapys" data-scroll-form><span>${t.book}<span class="hide-md">${t.bookFull}</span></span></a>
+        <a class="btn btn--primary btn--sm header__cta" href="#zapys" data-scroll-form><span>${t.book}<span class="hide-md">${t.bookFull}</span></span>${icon('arrow')}</a>
         <a class="icon-btn header__call" href="tel:${p1.tel}" aria-label="${t.call} ${p1.display}">${icon('phone')}</a>
         <button class="icon-btn header__burger" type="button" aria-expanded="false" aria-controls="mobile-menu" data-burger>
           <span class="sr-only">${t.menu}</span>${icon('menu', 'i-open')}${icon('close', 'i-close')}
@@ -154,6 +145,7 @@ function footer(lang) {
           </address>
         </div>
       </div>
+      <p class="footer__mark" aria-hidden="true">Оксана <em>Туркас</em></p>
       <div class="footer__bottom">
         <p>© ${new Date().getFullYear()} ${esc(site.name)}. Львів.</p>
         <a href="#top" class="footer__top">Нагору ${icon('arrow', 'i-up')}</a>

@@ -37,7 +37,7 @@ export function enHomePage() {
       </div>
       <figure class="hero__portrait">
         <div class="hero__frame">${img('oksana-turkas-portrait', { alt: 'Lawyer Oksana Turkas in her office in Lviv', sizes: '(min-width: 1024px) 440px, 90vw', eager: true })}</div>
-        <figcaption class="hero__caption"><span class="hero__caption-name">Oksana Turkas</span><span class="hero__caption-role">Lawyer · Lviv, Ukraine</span></figcaption>
+        <figcaption class="hero__caption"><span><span class="hero__caption-name">Oksana Turkas</span><span class="hero__caption-role">Lawyer · Lviv, Ukraine</span></span><span class="hero__badge" aria-hidden="true">${icon('scale')}</span></figcaption>
       </figure>
     </div>
     <div class="container">

@@ -137,8 +137,11 @@
   const sindex = $('[data-sindex]');
   if (sindex) {
     const imgs = $$('.sindex__img', sindex);
-    const show = (name) => imgs.forEach((im) => im.classList.toggle('is-active', im.dataset.img === name));
     const links = $$('[data-preview]', sindex);
+    const show = (name) => {
+      imgs.forEach((im) => im.classList.toggle('is-active', im.dataset.img === name));
+      links.forEach((a) => a.classList.toggle('is-current', a.dataset.preview === name));
+    };
     links.forEach((a) => { a.addEventListener('mouseenter', () => show(a.dataset.preview)); a.addEventListener('focus', () => show(a.dataset.preview)); });
     if (links[0]) show(links[0].dataset.preview);
   }
